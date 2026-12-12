@@ -1,8 +1,23 @@
-# 🌐 Negaro Manzir — Full-Stack Developer & CS Student
+# Hi there, I'm Negaro Manzir 👋
 
-A modern, responsive portfolio website and personal profile showcasing my skills, projects, and experience as a **Full-Stack Web Developer** and **Computer Science student** at Arba Minch University.
+I'm a Computer Science student and developer interested in building modern, scalable, and secure software solutions.
 
-🔗 **Live Portfolio Website:** [https://negaromanzir-lab.vercel.app/](https://negaromanzir-lab.vercel.app/)
+I enjoy turning ideas into practical applications, exploring new technologies, and solving real-world problems through programming.
+
+
+# About Me
+
+ 👉 Computer Science Student.
+
+ 👉 Full-Stack Web Developer.
+
+ 👉 Interested in Cybersecurity and Ethical Hacking.
+
+ 👉 Currently improving my skills in software engineering and security.
+
+ 👉 Building web applications, security tools, and innovative software projects.
+
+ 👉 My goal is to become a skilled Software Developer and Cybersecurity Professional.
 
 ---
 
@@ -52,15 +67,6 @@ A modern, responsive portfolio website and personal profile showcasing my skills
 
 ---
 
-## 🚀 Featured Projects
-
-- 🏢 **[DxValley ICMS](https://dxvalley-icms.onrender.com)** — Incubation Center Management System ([Case Study](https://negaromanzir-lab.vercel.app/case-studies/dxvalley-case-study.html) · [GitHub Repo](https://github.com/negaromanzir-lab/Business-Incubator-Platform-DBMS))
-- 🍔 **[Food Ordering & Delivery App](https://food-delivery-full-stack-oetq14wfq-nagowebpage.vercel.app/)** — Reactive full-stack ordering platform ([Live Demo](https://food-delivery-full-stack-oetq14wfq-nagowebpage.vercel.app/) · [Case Study](https://negaromanzir-lab.vercel.app/case-studies/food-delivery-case-study.html))
-- 🎓 **School & Academic Management System** — Role-partitioned educational ERP ([Case Study](https://negaromanzir-lab.vercel.app/case-studies/school-management-case-study.html))
-- 🤖 **[Document-Aware AI Assistant & ChatBot](https://github.com/negaromanzir-lab/ChatBot-app)** — RAG architecture with pgvector & streaming inference ([Case Study](https://negaromanzir-lab.vercel.app/case-studies/chatbot-case-study.html))
-- ⚡ **[Real-Time Employee Management System](https://github.com/negaromanzir-lab/AI-Powered-Real-time-Employee-Management-System)** — React Router 8, TypeScript, Bun & Inngest ([Case Study](https://negaromanzir-lab.vercel.app/case-studies/ems-case-study.html))
-- 🛡️ **[Cybersecurity Toolkit](https://github.com/negaromanzir-lab/Hacking)** — Ethical hacking & OWASP auditing repository ([Case Study](https://negaromanzir-lab.vercel.app/case-studies/cybersecurity-case-study.html))
-
 ---
 
 ## 📊 GitHub Stats
@@ -95,16 +101,14 @@ A modern, responsive portfolio website and personal profile showcasing my skills
 
 ---
 
-## 📬 Connect with Me
+🤝 Let's Connect
 
-- 🌐 **Portfolio:** [https://negaromanzir-lab.vercel.app/](https://negaromanzir-lab.vercel.app/)
-- 📧 **Email:** [negaromanzir@gmail.com](mailto:negaromanzir@gmail.com)
-- 💬 **Telegram:** [@Nm_655](https://t.me/mnngdream)
-- 💼 **LinkedIn:** [Negaro Manzir](https://linkedin.com/in/negaromanzir)
-- 🐙 **GitHub:** [@negaromanzir-lab](https://github.com/negaromanzir-lab)
+GitHub: https://github.com/negaromanzir-lab
+
+Portfolio: https://negaromanzir-lab.vercel.app/
 
 ---
 
 <div align="center">
-  <sub>© 2026 Negaro Manzir. Built with passion & dedication.</sub>
+  <sub>© 2026 Negaro Manzir. "Building solutions, learning continuously, and securing the digital future.".</sub>
 </div>
