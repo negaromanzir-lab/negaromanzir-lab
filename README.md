@@ -13,7 +13,7 @@ I enjoy turning ideas into practical applications, exploring new technologies, a
 
  👉 Interested in Cybersecurity and Ethical Hacking.
 
- 👉 Currently improving my skills in software engineering and security.
+ 👉 Currently improving my skills in software development and security.
 
  👉 Building web applications, security tools, and innovative software projects.
 
