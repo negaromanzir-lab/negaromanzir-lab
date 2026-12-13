@@ -5,7 +5,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { GammaCorrectionShader } from 'three/addons/shaders/GammaCorrectionShader.js';
 
-const C={bg:'#010906',flameA:'#075b35',flameB:'#397a59',atmo:'#356b50',low:'#06130d',high:'#1d6040'};
+const C={bg:'#010906',flameA:'#075b35',flameB:'#397a59',atmo:'#356b50',low:'#d6e6de',high:'#1d6040'};
 const P={flameAmt:.045,atmoCount:110,atmoSize:10,atmoSpeed:.22,opacity:.085,pointSize:3.1,brightness:.22,waveHeight:1.35,flow:.24,tilt:0,scale:.275,scrollRise:.22,camStartY:7,camStartZ:16,camEndY:5.2,camEndZ:10,lookStartZ:2,lookEndZ:-1,parallax:.28,pointerRadius:5,pointerStrength:.18};
 const L={NONE:0,TORUS_SCENE:1,BLOOM_SCENE:2,ENTIRE_SCENE:3};
 const lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
