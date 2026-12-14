@@ -1,0 +1,9 @@
+/* Subdued, eye-friendly Flow Wave background */
+#scene{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;pointer-events:none;background:#010906;opacity:.72}
+body{background:#010906}
+main,footer{position:relative;z-index:1}
+header{background:rgba(1,9,6,.86);backdrop-filter:blur(10px)}
+header.scrolled{background:rgba(1,9,6,.94)}
+.flow-wave-scroll-hint{position:fixed;z-index:2;left:50%;bottom:2.2rem;transform:translateX(-50%);color:rgba(92,145,112,.24);font:500 .9rem/1.4 Poppins,sans-serif;letter-spacing:.18em;text-transform:uppercase;pointer-events:none}
+@media(max-width:768px){#scene{opacity:.55}.flow-wave-scroll-hint{bottom:1.2rem;font-size:.8rem}}
+@media(prefers-reduced-motion:reduce){#scene{opacity:.42}.flow-wave-scroll-hint{display:none}}
