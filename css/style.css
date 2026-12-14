@@ -13,11 +13,11 @@
     --disabled-color: rgba(248, 250, 252, 0.25);
 
     /* Brand Green Accent */
-    --main-color: #10b981;              /* Refined emerald green */
-    --main-color-hover: #059669;
-    --accent-glow: rgba(16, 185, 129, 0.25);
-    --accent-subtle: rgba(16, 185, 129, 0.1);
-    --accent-border: rgba(16, 185, 129, 0.35);
+    --main-color: #0eb502;              /* Refined emerald green */
+    --main-color-hover: #059624;
+    --accent-glow: rgba(16, 185, 19, 0.25);
+    --accent-subtle: rgba(16, 185, 41, 0.1);
+    --accent-border: rgba(16, 185, 33, 0.35);
 
     /* Typography Colors */
     --text-primary: #f8fafc;            /* Heading / primary text */
