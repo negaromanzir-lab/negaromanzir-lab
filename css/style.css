@@ -355,7 +355,7 @@ section {
     display: inline-block;
     color: transparent;
     -webkit-text-stroke: 1px var(--main-color);
-    animation: display-text 20s linear infinite;
+    animation: display-text 16s linear infinite;
     animation-delay: calc(-4s * var(--i));
 }
 
@@ -375,6 +375,7 @@ section {
     white-space: nowrap;
     overflow: hidden;
     animation: fill-text 4s linear infinite;
+    box-shadow: #059624 0 0 2px;
 }
 
 @keyframes fill-text {
