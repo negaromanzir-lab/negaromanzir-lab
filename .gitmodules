@@ -1,0 +1,3 @@
+[submodule "reference/ai-design-vault"]
+	path = reference/ai-design-vault
+	url = https://github.com/textura-agency/ai-design-vault.git

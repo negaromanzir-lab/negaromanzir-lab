@@ -242,9 +242,29 @@
             .case-content { padding: 4rem 5% 6rem; }
         }
     </style>
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.143.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.143.0/examples/jsm/"
+      }
+    }
+    </script>
+    <link rel="stylesheet" href="/css/flow-wave.css">
+    <style>
+        /* The portfolio's original Flow Wave is intentionally reused on case-study pages. */
+        .case-study-hero {
+            background: linear-gradient(180deg, rgba(1, 9, 6, 0.58), rgba(1, 9, 6, 0.34)) !important;
+        }
+        #main-content, #main-content > section {
+            background-color: transparent;
+        }
+    </style>
 </head>
 
 <body id="top">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="flow-wave-scroll-hint" aria-hidden="true">Scroll to explore ↓</div>
     <!-- Skip to main content link for keyboard navigation -->
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
@@ -408,6 +428,7 @@
             <a href="#top" aria-label="Back to top"><i class="bx bx-up-arrow-alt"></i></a>
         </div>
     </footer>
+    <script type="module" src="/js/flow-wave.js"></script>
 </body>
 
 </html>
