@@ -462,9 +462,10 @@
     <!-- portfolio section -->
     <section id="portfolio" class="portfolio">
         <h2 class="heading">Featured <span>Projects</span></h2>
-        <p class="portfolio-intro">A selection of applications and engineering work — explore the interface, technologies, and implementation details behind each project.</p>
-        <div class="portfolio-project-grid">
-            <article class="project-card project-card-featured">
+        <p class="portfolio-intro">Explore selected applications and engineering projects. Each showcase includes its interface, technologies, and implementation details.</p>
+        <div class="portfolio-slider" aria-roledescription="carousel" aria-label="Featured projects">
+            <div class="portfolio-slides">
+<article class="project-slide active" aria-hidden="false">
                 <div class="project-card-image">
                             <picture>
                                 <source srcset="images/portfolio1.webp" type="image/webp">
@@ -497,7 +498,7 @@
                 </div>
             </article>
 
-            <article class="project-card">
+<article class="project-slide" aria-hidden="true">
                 <div class="project-card-image">
                             <picture>
                                 <source srcset="images/portfolio2.webp" type="image/webp">
@@ -528,7 +529,7 @@
                 </div>
             </article>
 
-            <article class="project-card">
+<article class="project-slide" aria-hidden="true">
                 <div class="project-card-image">
                             <picture>
                                 <source srcset="images/portfolio3.webp" type="image/webp">
@@ -558,7 +559,7 @@
                 </div>
             </article>
 
-            <article class="project-card">
+<article class="project-slide" aria-hidden="true">
                 <div class="project-card-image">
                             <picture>
                                 <source srcset="images/portfolio4.webp" type="image/webp">
@@ -588,7 +589,7 @@
                 </div>
             </article>
 
-            <article class="project-card">
+<article class="project-slide" aria-hidden="true">
                 <div class="project-card-image">
                             <picture>
                                 <source srcset="images/portfolio5.webp" type="image/webp">
@@ -619,7 +620,7 @@
                 </div>
             </article>
 
-            <article class="project-card">
+<article class="project-slide" aria-hidden="true">
                 <div class="project-card-image">
                             <picture>
                                 <source srcset="images/portfolio6.webp" type="image/webp">
@@ -648,6 +649,27 @@
                                         </div>
                 </div>
             </article>
+            </div>
+            <div class="portfolio-slider-controls">
+                <div class="portfolio-slider-navigation">
+                    <button type="button" class="portfolio-arrow portfolio-prev" aria-label="Previous project"><i class="bx bx-chevron-left"></i></button>
+                    <div class="portfolio-pagination" aria-label="Choose a project">
+                        <button type="button" class="portfolio-dot active" data-slide="0" aria-label="Show project 1" aria-current="true"></button>
+                        <button type="button" class="portfolio-dot" data-slide="1" aria-label="Show project 2" aria-current="false"></button>
+                        <button type="button" class="portfolio-dot" data-slide="2" aria-label="Show project 3" aria-current="false"></button>
+                        <button type="button" class="portfolio-dot" data-slide="3" aria-label="Show project 4" aria-current="false"></button>
+                        <button type="button" class="portfolio-dot" data-slide="4" aria-label="Show project 5" aria-current="false"></button>
+                        <button type="button" class="portfolio-dot" data-slide="5" aria-label="Show project 6" aria-current="false"></button>
+                    </div>
+                    <button type="button" class="portfolio-arrow portfolio-next" aria-label="Next project"><i class="bx bx-chevron-right"></i></button>
+                </div>
+                <div class="portfolio-autoplay">
+                    <span class="portfolio-slide-count" aria-live="polite">01 <span>/ 06</span></span>
+                    <button type="button" class="portfolio-play-toggle" aria-label="Pause automatic project slideshow" aria-pressed="false">
+                        <i class="bx bx-pause"></i><span>Pause</span>
+                    </button>
+                </div>
+            </div>
         </div>
     </section>
 
