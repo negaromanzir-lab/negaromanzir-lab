@@ -112,7 +112,131 @@ resumeBtns.forEach((btn, idx) => {
     });
 });
 
-// Project showcase is a responsive static card grid; no carousel state is required.
+// ── Featured project autoplay slider ────────────────────────────────────────
+(() => {
+    const slider = document.querySelector('.portfolio-slider');
+    if (!slider) return;
+
+    const slides = Array.from(slider.querySelectorAll('.project-slide'));
+    const dots = Array.from(slider.querySelectorAll('.portfolio-dot'));
+    const previous = slider.querySelector('.portfolio-prev');
+    const next = slider.querySelector('.portfolio-next');
+    const toggle = slider.querySelector('.portfolio-play-toggle');
+    const counter = slider.querySelector('.portfolio-slide-count');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    if (!slides.length) return;
+
+    const intervalMs = 6000;
+    let activeIndex = 0;
+    let timer = null;
+    let isPaused = reduceMotion.matches;
+    let hoverPaused = false;
+    let focusPaused = false;
+
+    const render = (index) => {
+        activeIndex = (index + slides.length) % slides.length;
+
+        slides.forEach((slide, i) => {
+            const active = i === activeIndex;
+            slide.classList.toggle('active', active);
+            slide.setAttribute('aria-hidden', String(!active));
+            slide.inert = !active;
+        });
+
+        dots.forEach((dot, i) => {
+            const active = i === activeIndex;
+            dot.classList.toggle('active', active);
+            dot.setAttribute('aria-current', String(active));
+        });
+
+        if (counter) {
+            counter.innerHTML = String(activeIndex + 1).padStart(2, '0') +
+                ' <span>/ ' + String(slides.length).padStart(2, '0') + '</span>';
+        }
+    };
+
+    const stopTimer = () => {
+        if (timer !== null) {
+            window.clearInterval(timer);
+            timer = null;
+        }
+    };
+
+    const shouldRun = () => !isPaused && !hoverPaused && !focusPaused &&
+        !document.hidden && !reduceMotion.matches;
+
+    const syncToggle = () => {
+        if (!toggle) return;
+        const icon = toggle.querySelector('i');
+        const label = toggle.querySelector('span');
+        const paused = isPaused;
+        toggle.setAttribute('aria-pressed', String(paused));
+        toggle.setAttribute('aria-label', paused ? 'Resume automatic project slideshow' : 'Pause automatic project slideshow');
+        if (icon) icon.className = paused ? 'bx bx-play' : 'bx bx-pause';
+        if (label) label.textContent = paused ? 'Play' : 'Pause';
+    };
+
+    const startTimer = () => {
+        stopTimer();
+        if (!shouldRun()) return;
+        timer = window.setInterval(() => render(activeIndex + 1), intervalMs);
+    };
+
+    const syncAutoplay = () => {
+        syncToggle();
+        startTimer();
+    };
+
+    const goTo = (index) => {
+        render(index);
+        startTimer();
+    };
+
+    if (previous) previous.addEventListener('click', () => goTo(activeIndex - 1));
+    if (next) next.addEventListener('click', () => goTo(activeIndex + 1));
+
+    dots.forEach((dot) => {
+        dot.addEventListener('click', () => goTo(Number(dot.dataset.slide)));
+    });
+
+    if (toggle) {
+        toggle.addEventListener('click', () => {
+            isPaused = !isPaused;
+            syncAutoplay();
+        });
+    }
+
+    slider.addEventListener('mouseenter', () => {
+        hoverPaused = true;
+        startTimer();
+    });
+    slider.addEventListener('mouseleave', () => {
+        hoverPaused = false;
+        startTimer();
+    });
+    slider.addEventListener('focusin', () => {
+        focusPaused = true;
+        startTimer();
+    });
+    slider.addEventListener('focusout', (event) => {
+        if (!slider.contains(event.relatedTarget)) {
+            focusPaused = false;
+            startTimer();
+        }
+    });
+
+    document.addEventListener('visibilitychange', startTimer);
+    if (reduceMotion.addEventListener) {
+        reduceMotion.addEventListener('change', () => {
+            if (reduceMotion.matches) isPaused = true;
+            syncAutoplay();
+        });
+    }
+
+    render(0);
+    syncAutoplay();
+})();
 
 // ── Certificate Lightbox ─────────────────────────────────────────────────────
 const certLightbox = document.getElementById('cert-lightbox');
