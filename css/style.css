@@ -774,70 +774,63 @@ section {
     text-align: right;
 }
 
-/* ── FEATURED PROJECTS SHOWCASE ──────────────────────────────────── */
+/* ── FEATURED PROJECTS SLIDER ───────────────────────────────────── */
 .portfolio-intro {
     max-width: 76rem;
-    margin: -1.2rem auto 3.6rem;
+    margin: -1.2rem auto 3.2rem;
     color: var(--text-secondary);
     font-size: 1.55rem;
     line-height: 1.7;
     text-align: center;
 }
 
-.portfolio-project-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2.4rem;
-    align-items: stretch;
+.portfolio-slider {
+    width: 100%;
+    max-width: 112rem;
+    margin: 0 auto;
 }
 
-.project-card {
-    min-width: 0;
+.portfolio-slides {
+    position: relative;
+    min-height: 58rem;
     overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-xl);
-    box-shadow: var(--shadow-sm);
-    transition: transform var(--transition-normal), border-color var(--transition-normal), box-shadow var(--transition-normal);
-}
-
-.project-card:hover {
-    transform: translateY(-5px);
-    border-color: var(--accent-border);
+    background: var(--bg-surface);
     box-shadow: var(--shadow-lg);
 }
 
-.project-card-featured {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+.project-slide {
+    display: none;
+    width: 100%;
+    min-height: 58rem;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
     align-items: stretch;
+    animation: portfolioSlideIn 450ms ease both;
 }
 
-.project-card-image {
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    min-height: 0;
-    padding: 1.4rem;
+.project-slide.active {
+    display: grid;
+}
+
+@keyframes portfolioSlideIn {
+    from { opacity: 0; transform: translateY(1.2rem); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.project-slide .project-card-image {
+    min-width: 0;
+    min-height: 58rem;
+    padding: 2rem;
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
     background: #0b0f17;
-    border-bottom: 1px solid var(--border-subtle);
-}
-
-.project-card-featured .project-card-image {
-    height: 100%;
-    min-height: 34rem;
-    aspect-ratio: auto;
-    border-bottom: 0;
     border-right: 1px solid var(--border-subtle);
 }
 
-.project-card-image picture {
+.project-slide .project-card-image picture {
     display: flex;
     width: 100%;
     height: 100%;
@@ -845,119 +838,102 @@ section {
     justify-content: center;
 }
 
-.project-card-image img {
+.project-slide .project-card-image img {
     display: block;
     width: 100%;
     height: 100%;
-    max-width: 100%;
-    max-height: 100%;
+    max-height: 54rem;
     object-fit: contain;
     object-position: center;
     border-radius: var(--radius-md);
-    transition: transform var(--transition-normal);
 }
 
-.project-card:hover .project-card-image img {
-    transform: scale(1.025);
-}
-
-.project-card-body {
+.project-slide .project-card-body {
     min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    flex: 1;
-    padding: 2.4rem;
-}
-
-.project-card-featured .project-card-body {
     justify-content: center;
-    padding: 3.4rem;
+    padding: 4rem;
 }
 
-.project-card .project-header {
-    margin-bottom: 1rem;
+.project-slide .project-header {
+    margin-bottom: 1.6rem;
 }
 
-.project-card .numb {
-    font-size: 3.2rem;
+.project-slide .numb {
+    font-size: 4.8rem;
     font-weight: 800;
     line-height: 1;
     color: transparent;
-    -webkit-text-stroke: 1.2px var(--border-medium);
+    -webkit-text-stroke: 1.5px var(--border-medium);
 }
 
-.project-card h3 {
-    margin-bottom: 1.1rem;
-    color: var(--text-primary);
-    font-size: 2rem;
-    font-weight: 700;
-    line-height: 1.35;
-}
-
-.project-card-featured h3 {
-    font-size: 2.8rem;
-}
-
-.project-card .project-desc {
+.project-slide h3 {
     margin-bottom: 1.5rem;
+    color: var(--text-primary);
+    font-size: 2.8rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.project-slide .project-desc {
+    margin-bottom: 1.8rem;
     color: var(--text-secondary);
-    font-size: 1.4rem;
-    line-height: 1.7;
+    font-size: 1.5rem;
+    line-height: 1.75;
     text-align: left;
 }
 
-.project-card .tech {
+.project-slide .tech {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.7rem;
-    margin: auto 0 1.7rem;
-    padding-top: 1.2rem;
+    gap: 0.8rem;
+    margin: 0 0 2.2rem;
+    padding: 0;
 }
 
-.project-card .tech-tag {
-    padding: 0.45rem 1rem;
+.project-slide .tech-tag {
+    padding: 0.5rem 1.1rem;
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-full);
     background: var(--bg-surface-elevated);
     color: var(--text-secondary);
-    font-size: 1.15rem;
-    font-weight: 500;
+    font-size: 1.2rem;
 }
 
-.project-card .live-github {
+.project-slide .live-github {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.9rem;
+    gap: 1rem;
     margin-top: 0.5rem;
 }
 
-.project-card .live-github a,
-.project-card .live-github .repo-access {
+.project-slide .live-github a,
+.project-slide .live-github .repo-access {
     width: auto;
-    min-height: 4rem;
+    min-height: 4.4rem;
     height: auto;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.7rem;
-    padding: 0.8rem 1.2rem;
+    gap: 0.8rem;
+    padding: 0.9rem 1.4rem;
     border: 1px solid var(--border-medium);
     border-radius: var(--radius-md);
     background: var(--bg-surface-elevated);
     color: var(--text-primary);
-    font-size: 1.25rem;
+    font-size: 1.3rem;
     text-decoration: none;
-    white-space: nowrap;
 }
 
-.project-card .live-github a i,
-.project-card .live-github .repo-access i {
-    font-size: 1.7rem;
+.project-slide .live-github a i,
+.project-slide .live-github .repo-access i {
+    font-size: 1.8rem;
 }
 
-.project-card .live-github a span,
-.project-card .live-github .repo-access span {
+.project-slide .live-github a span,
+.project-slide .live-github .repo-access span {
     position: static;
     transform: none;
     padding: 0;
@@ -969,59 +945,165 @@ section {
     box-shadow: none;
 }
 
-.project-card .live-github a:hover,
-.project-card .live-github .repo-access:hover {
+.project-slide .live-github a:hover,
+.project-slide .live-github .repo-access:hover {
     color: var(--main-color);
     border-color: var(--main-color);
     background: var(--accent-subtle);
     transform: translateY(-2px);
 }
 
-.project-card .live-github a.live-link i {
+.project-slide .live-github a.live-link i {
     transform: rotate(135deg);
 }
 
-@media screen and (max-width: 1100px) {
-    .portfolio-project-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .project-card-featured {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    }
+.portfolio-slider-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-top: 2rem;
 }
 
-@media screen and (max-width: 760px) {
-    .portfolio-project-grid {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-    }
+.portfolio-slider-navigation,
+.portfolio-autoplay {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+}
 
-    .project-card-featured {
-        grid-column: auto;
-        display: flex;
-    }
+.portfolio-arrow,
+.portfolio-play-toggle {
+    min-width: 4.4rem;
+    height: 4.4rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    padding: 0 1.2rem;
+    border: 1px solid var(--border-medium);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: var(--transition-normal);
+}
 
-    .project-card-featured .project-card-image {
+.portfolio-arrow {
+    font-size: 2.6rem;
+}
+
+.portfolio-play-toggle {
+    font-size: 1.3rem;
+}
+
+.portfolio-arrow:hover,
+.portfolio-play-toggle:hover {
+    color: var(--main-color);
+    border-color: var(--main-color);
+    background: var(--accent-subtle);
+}
+
+.portfolio-pagination {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.portfolio-dot {
+    width: 1rem;
+    height: 1rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-full);
+    background: var(--border-medium);
+    cursor: pointer;
+    transition: width var(--transition-normal), background var(--transition-normal);
+}
+
+.portfolio-dot.active {
+    width: 2.8rem;
+    background: var(--main-color);
+}
+
+.portfolio-slide-count {
+    color: var(--main-color);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+}
+
+.portfolio-slide-count span {
+    color: var(--text-muted);
+}
+
+.portfolio-arrow:focus-visible,
+.portfolio-play-toggle:focus-visible,
+.portfolio-dot:focus-visible {
+    outline: 2px solid var(--main-color);
+    outline-offset: 3px;
+}
+
+@media screen and (max-width: 900px) {
+    .portfolio-slides,
+    .project-slide {
         min-height: 0;
-        height: auto;
-        aspect-ratio: 16 / 10;
+    }
+
+    .project-slide {
+        grid-template-columns: 1fr;
+    }
+
+    .project-slide .project-card-image {
+        min-height: 0;
+        height: 38rem;
         border-right: 0;
         border-bottom: 1px solid var(--border-subtle);
     }
 
-    .project-card-body,
-    .project-card-featured .project-card-body {
-        padding: 2rem;
+    .project-slide .project-card-body {
+        padding: 3rem;
     }
+}
 
-    .project-card-featured h3 {
-        font-size: 2.2rem;
-    }
-
+@media screen and (max-width: 600px) {
     .portfolio-intro {
+        margin-bottom: 2.2rem;
         text-align: left;
-        margin-bottom: 2.4rem;
+    }
+
+    .project-slide .project-card-image {
+        height: 27rem;
+        padding: 1.2rem;
+    }
+
+    .project-slide .project-card-body {
+        padding: 2.2rem;
+    }
+
+    .project-slide h3 {
+        font-size: 2.3rem;
+    }
+
+    .portfolio-slider-controls {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .portfolio-slider-navigation,
+    .portfolio-autoplay {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .portfolio-pagination {
+        gap: 0.6rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-slide {
+        animation: none;
     }
 }
 
