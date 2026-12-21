@@ -127,7 +127,7 @@ resumeBtns.forEach((btn, idx) => {
 
     if (!slides.length) return;
 
-    const intervalMs = 6000;
+    const intervalMs = 3000;
     let activeIndex = 0;
     let timer = null;
     let isPaused = reduceMotion.matches;
