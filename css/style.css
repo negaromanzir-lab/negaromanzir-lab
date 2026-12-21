@@ -2170,3 +2170,99 @@ footer {
         scroll-behavior: auto !important;
     }
 }
+
+/* ── 3D PROJECT SCREEN PRESENTATION ───────────────────────────────── */
+.project-slide .project-card-image {
+    position: relative;
+    perspective: 1400px;
+    perspective-origin: 50% 45%;
+    isolation: isolate;
+}
+
+.project-slide .project-card-image::before {
+    content: "";
+    position: absolute;
+    inset: 14% 9%;
+    z-index: -1;
+    border-radius: 2.4rem;
+    background: radial-gradient(ellipse at center, var(--accent-glow) 0%, transparent 70%);
+    filter: blur(2.4rem);
+    opacity: .55;
+    pointer-events: none;
+}
+
+.project-slide .project-card-image picture {
+    position: relative;
+    transform-style: preserve-3d;
+    transform: rotateY(-11deg) rotateX(5deg) translateZ(18px) scale(.94);
+    transition: transform 650ms cubic-bezier(.2,.75,.25,1), filter 650ms ease;
+    filter: drop-shadow(1.8rem 2.2rem 1.5rem rgba(0, 0, 0, .42));
+}
+
+.project-slide .project-card-image picture::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 1.2rem;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .2),
+        0 0 0 0.65rem rgba(18, 23, 32, .96),
+        0 0 0 0.8rem rgba(255, 255, 255, .09);
+    pointer-events: none;
+}
+
+.project-slide .project-card-image picture::after {
+    content: "";
+    position: absolute;
+    left: 4%;
+    right: -4%;
+    bottom: -1.3rem;
+    height: 1.3rem;
+    z-index: -1;
+    border-radius: 0 0 1rem 1rem;
+    background: linear-gradient(90deg, #101722, #303b4b 45%, #111722);
+    transform: rotateX(-72deg);
+    transform-origin: top;
+    opacity: .9;
+}
+
+.project-slide .project-card-image img {
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, .12);
+    background: #101722;
+    backface-visibility: hidden;
+}
+
+.project-slide.active .project-card-image:hover picture {
+    transform: rotateY(-5deg) rotateX(1deg) translateZ(28px) scale(.97);
+    filter: drop-shadow(2.2rem 2.8rem 2rem rgba(0, 0, 0, .5));
+}
+
+@media screen and (max-width: 900px) {
+    .project-slide .project-card-image {
+        perspective: 1100px;
+    }
+
+    .project-slide .project-card-image picture {
+        transform: rotateY(-7deg) rotateX(3deg) translateZ(10px) scale(.9);
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .project-slide .project-card-image picture {
+        transform: rotateY(-4deg) rotateX(2deg) translateZ(5px) scale(.88);
+    }
+
+    .project-slide.active .project-card-image:hover picture {
+        transform: rotateY(-2deg) rotateX(0) translateZ(8px) scale(.91);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-slide .project-card-image picture {
+        transition: none;
+        transform: none;
+    }
+}
